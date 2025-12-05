@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sevgilime Özür Sitesi</title>
+    <style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    h1 {
+        text-align: center;
+        padding: 24px 0;
+        font-size: 38px;
+        color: #fff;
+        text-shadow: 0 3px 6px rgba(0,0,0,0.25);
+    }
+
+    .container {
+        width: 90%;
+        max-width: 900px;
+        margin: auto;
+        padding-bottom: 40px;
+    }
+
+    .box {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 24px;
+        margin: 22px 0;
+        border-radius: 22px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(8px);
+        transition: transform 0.25s ease;
+    }
+
+    .box:hover {
+        transform: scale(1.02);
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 16px;
+        border-radius: 12px;
+        border: none;
+        background: #ff6781;
+        color: white;
+        cursor: pointer;
+        transition: 0.25s;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+        background: #ff3c63;
+        transform: translateY(-3px);
+    }
+
+    .hud {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 16px;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .game-area {
+        width: 100%;
+        height: 300px;
+        border-radius: 16px;
+        box-shadow: inset 0 0 15px rgba(0,0,0,0.15);
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient(180deg, #dff8ff, #b7eaff);
+    }
+
+    .balloon {
+        width: 50px;
+        height: 60px;
+        background: radial-gradient(circle at 30% 30%, #ff7eb3, #ff4f81);
+        border-radius: 50% 50% 45% 45%;
+        position: absolute;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: transform 0.1s;
+    }
+
+    .balloon:active {
+        transform: scale(0.85);
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 28px;
+        cursor: pointer;
+        transition: transform 0.1s;
+    }
+
+    #apologyText {
+        white-space: pre-line;
+        background: rgba(255,255,255,0.7);
+        padding: 18px;
+        border-radius: 16px;
+        line-height: 1.6;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- 1. Bölme -->
+        <div class="box" id="bolme1">
+            <h2>1. Bölme: Çok Dilli Özür</h2>
+            <button id="apologyBtn">Özür Dile</button>
+            <p id="apologyText" style="margin-top:12px;font-weight:700"></p>
+            <p class="muted">(Butona her bastığında farklı bir dilden kısa bir özür gösterir.)</p>
+        </div>
+
+        <!-- 2. Bölme -->
+        <div class="box" id="bolme2">
+            <h2>2. Bölme: Balon Patlatma Mini Oyunu</h2>
+            <p>30 saniye içinde ekrana çıkan balonlara tıklayıp patlat. Her balon patladığında puan kazanırsın. Süre bitince sürpriz mesaj gösterilecek.</p>
+            <div class="hud">
+                <button id="startBalloons">Oyunu Başlat</button>
+                <div>Skor: <span id="balloonScore">0</span></div>
+                <div>Süre: <span id="balloonTime">30</span>s</div>
+            </div>
+            <div class="game-area" id="balloonArea" style="background:linear-gradient(180deg,#e6f7ff,#f0fbff);"></div>
+            <p id="balloonResult" style="margin-top:12px;font-weight:700"></p>
+        </div>
+
+        <!-- 3. Bölme -->
+        <div class="box" id="bolme3">
+            <h2>3. Bölme: Mini Oyun - Kalpler Topla</h2>
+            <p>30 saniye içinde ekrandaki kalplere tıkla. Sonunda tatlı bir mesaj çıkacak.</p>
+            <div class="hud">
+                <button id="startGame">Oyunu Başlat</button>
+                <div>Skor: <span id="score">0</span></div>
+                <div>Süre: <span id="time">30</span>s</div>
+            </div>
+            <div class="game-area" id="gameArea" style="background:linear-gradient(180deg,#fff6fb,#fff0f8)"></div>
+            <p id="gameResult" style="margin-top:12px;font-weight:700"></p>
+        </div>
+
+        <!-- 4. Bölme -->
+        <div class="box" id="bolme4">
+            <h2>4. Bölme: Uzun Özür Metni</h2>
+            <p>
+                Canım sevgilim... Sana karşı yaptığım hataları düşündükçe gerçekten çok üzülüyorum. Seni kırmak asla isteyeceğim bir şey değildi ve seni üzdüğüm için kendime çok kızıyorum. Sen benim için sıradan biri değilsin; hayatımın en değerli, en özel yerinde duran kişisin. Sana bunu hissettirmediğim anlar için derin bir pişmanlık duyuyorum.
+                <br><br>
+                Hatalarımı kabul ediyorum ve bunları düzeltmek, daha iyi bir insan olmak için içten bir çaba gösterdiğimi bilmeni istiyorum. Seni kaybetmekten korkuyorum ama aynı zamanda seni hak etmek için elimden geleni yapmaya kararlıyım. Affetmen belki kolay olmayacak, belki de hemen olmayacak… ama bil ki sevgimle, sabrımla ve içtenliğimle bunu gerçekten istiyorum.
+                <br><br>
+                Seninle olmak, birlikte gülmek, konuşmak, susmak, hayal kurmak… bunların hepsi benim için tarifsiz değer taşıyor. Sana yaşattığım üzüntüyü telafi etmek için ne gerekiyorsa yapacağım. Seni seviyorum… hem de kelimelerle anlatılamayacak kadar.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Bölme - Çok Dilli Özür
+        const apologies = [
+            "Özür dilerim (Türkçe)",
+            "I'm sorry (English)",
+            "Lo siento (Español)",
+            "Je suis désolé(e) (Français)",
+            "Es tut mir leid (Deutsch)",
+            "Mi dispiace (Italiano)",
+            "Прости меня (Русский)",
+            "对不起 (中文)",
+            "ごめんなさい (日本語)",
+            "미안해요 (한국어)",
+            "Sinto muito (Português)",
+            "Ik verontschuldig me (Nederlands)",
+            "Przepraszam (Polski)",
+            "Συγγνώμη (Ελληνικά)",
+            "Üzr istəyirəm (Azərbaycan)",
+            "Kusura bakma (Türkçe - samimi)",
+            "Perdóname (Español - cariño)",
+            "Je m'excuse (Français - court)",
+            "Maafkan aku (Bahasa Indonesia)",
+            "مَنْ أَسْتَغْفِرُكَ (Arapça - özür)"
+        ];
+        let idx=0;
+        document.getElementById('apologyBtn').addEventListener('click', ()=>{
+            document.getElementById('apologyText').innerText = apologies[idx];
+            idx = (idx+1) % apologies.length;
+        });
+
+        // 2. Bölme - Balon Patlatma Mini Oyunu (tam çalışır)
+        const balloonArea = document.getElementById('balloonArea');
+        const startBalloons = document.getElementById('startBalloons');
+        const balloonScoreEl = document.getElementById('balloonScore');
+        const balloonTimeEl = document.getElementById('balloonTime');
+        const balloonResult = document.getElementById('balloonResult');
+        let bScore = 0, bTime = 30, bSpawnInterval=null, bTimer=null;
+
+        function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+        function spawnBalloon(){
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            const size = rand(40,80);
+            b.style.width = size+'px'; b.style.height = size+'px';
+            // random color
+            const colors = ['#ff6b6b','#ff9f43','#5f27cd','#54a0ff','#10ac84','#c56cf0'];
+            b.style.background = colors[rand(0,colors.length-1)];
+            // position bottom outside and animate up using CSS transition
+            const areaW = balloonArea.clientWidth; const areaH = balloonArea.clientHeight;
+            const left = rand(10, Math.max(10, areaW - size - 10));
+            b.style.left = left + 'px';
+            b.style.bottom = '-'+(size+10)+'px';
+            b.style.fontSize = Math.floor(size/4)+'px';
+            balloonArea.appendChild(b);
+
+            // float up
+            const duration = rand(4000,9000);
+            // use requestAnimationFrame to animate bottom to top
+            const start = performance.now();
+            function step(now){
+                const t = Math.min(1, (now-start)/duration);
+                b.style.bottom = Math.round(- (size+10) + t*(areaH + size + 20)) + 'px';
+                if(t<1) requestAnimationFrame(step); else { if(b.parentNode) b.remove(); }
+            }
+            requestAnimationFrame(step);
+
+            b.addEventListener('click', ()=>{
+                bScore += 1; balloonScoreEl.innerText = bScore;                
+                // pop effect: scale up and fade
+                b.style.transition = 'transform 0.2s ease, opacity 0.25s';
+                b.style.transform = 'scale(1.3)'; b.style.opacity = '0';
+                setTimeout(()=>{ if(b.parentNode) b.remove(); },250);
+            });
+
+            // safety remove after 12s
+            setTimeout(()=>{ if(b.parentNode) b.remove(); },12000);
+        }
+
+        function startBalloonsGame(){
+            // reset
+            clearInterval(bSpawnInterval); clearInterval(bTimer);
+            balloonArea.innerHTML=''; bScore=0; bTime=30; balloonScoreEl.innerText=bScore; balloonTimeEl.innerText=bTime; balloonResult.innerText='';
+            // spawn faster as time goes
+            bSpawnInterval = setInterval(()=>{ spawnBalloon(); }, 700);
+            bTimer = setInterval(()=>{
+                bTime -= 1; balloonTimeEl.innerText = bTime;
+                if(bTime<=0) endBalloons();
+            },1000);
+        }
+        function endBalloons(){
+            clearInterval(bSpawnInterval); clearInterval(bTimer);
+            // remove remaining balloons
+            document.querySelectorAll('#balloonArea .balloon').forEach(x=>x.remove());
+            // show result
+            let msg='';
+            if(bScore>=25) msg = 'Mükemmel! Kalbini tekrar kazandın — Seni çok seviyorum.';
+            else if(bScore>=12) msg = 'Çok iyi! Bu çaba çok değerli. Seni seviyorum.';
+            else msg = 'Denemeye değerdi. Birlikte daha çok anı ve şansımız olacak. Seni seviyorum.';
+            balloonResult.innerText = `Oyunu tamamladın. Skor: ${bScore}. ` + msg;
+        }
+        startBalloons.addEventListener('click', startBalloonsGame);
+
+        // 3. Bölme - Kalp Toplama (koru önceki kodu)
+        const gameArea = document.getElementById('gameArea');
+        const startBtn = document.getElementById('startGame');
+        const scoreEl = document.getElementById('score');
+        const timeEl = document.getElementById('time');
+        const gameResult = document.getElementById('gameResult');
+        let gameTimer = null; let spawnTimer = null; let timeLeft = 30; let score = 0;
+
+        function randomPos(){
+            const w = gameArea.clientWidth - 50; const h = gameArea.clientHeight - 50;
+            const x = Math.floor(Math.random()*w); const y = Math.floor(Math.random()*h);
+            return {x,y};
+        }
+        function spawnHeart(){
+            const heart = document.createElement('div');
+            heart.className='heart';
+            const pos = randomPos();
+            heart.style.left = pos.x + 'px';
+            heart.style.top = pos.y + 'px';
+            heart.style.fontSize = '22px';
+            gameArea.appendChild(heart);
+            heart.addEventListener('click', ()=>{
+                score += 1; scoreEl.innerText = score; heart.remove();
+            });
+            // auto-remove after 4s
+            setTimeout(()=>{ if(heart.parentNode) heart.remove(); }, 4000);
+        }
+        function startGame(){
+            gameArea.innerHTML=''; score=0; timeLeft=30; scoreEl.innerText=score; timeEl.innerText=timeLeft; gameResult.innerText='';
+            spawnTimer = setInterval(spawnHeart, 700);
+            gameTimer = setInterval(()=>{
+                timeLeft -= 1; timeEl.innerText = timeLeft;
+                if(timeLeft<=0){ endGame(); }
+            },1000);
+        }
+        function endGame(){
+            clearInterval(spawnTimer); clearInterval(gameTimer);
+            document.querySelectorAll('.heart').forEach(h=>h.remove());
+            let msg = '';
+            if(score >= 18) msg = 'Mükemmel! Kalbimi tekrar kazandın — Seni gerçekten seviyorum.';
+            else if(score >= 10) msg = 'Çok iyi! Bu çaba çok değerli. Seni seviyorum.';
+            else msg = 'Denemeye değerdi. Birlikte daha çok anı ve şansımız olacak. Seni seviyorum.';
+            gameResult.innerText = `Oyun bitti. Skor: ${score}. ` + msg;
+        }
+        startBtn.addEventListener('click', startGame);
+
+        // ensure games stop when user navigates away (cleanup)
+        window.addEventListener('beforeunload', ()=>{ clearInterval(bSpawnInterval); clearInterval(bTimer); clearInterval(spawnTimer); clearInterval(gameTimer); });
+    </script>
+</body>
+</html>
